@@ -14,14 +14,14 @@ typedef struct {
     int rear;
 } Queue;
 
-int isFull(Queue *q);
-int isEmpty(Queue *q);
+int isFull(const Queue *q);
+int isEmpty(const Queue *q);
 void push(Queue *q, point val);
 void pop(Queue *q);
-void show(Queue *q);
-void show_reverse(Queue *q);
-int get_size(Queue *q);
-point get_head(Queue *q);
-point get_tail(Queue *q);
+void show(const Queue *q);
+void show_reverse(const Queue *q);
+int get_size(const Queue *q);
+point get_head(const Queue *q);
+point get_tail(const Queue *q);
 
 #endif

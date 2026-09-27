@@ -1,11 +1,11 @@
 #include <stdio.h>
 #include "circular_queue.h"
 
-int isFull(Queue *q){
+int isFull(const Queue *q){
     return ((q->rear + 1) % MAX_SIZE == q->front);
 }
 
-int isEmpty(Queue *q){
+int isEmpty(const Queue *q){
     return (q->front == -1 && q->rear == -1);
 }
 
@@ -40,7 +40,7 @@ void pop(Queue *q) {
     }
 }
 
-void show(Queue *q) {
+void show(const Queue *q) {
     if (isEmpty(q)) {
         printf("Esta vacia\n");
         return;
@@ -54,7 +54,7 @@ void show(Queue *q) {
     printf("(%d, %d)\n", q->queue[i].x, q->queue[i].y);
 }
 
-void show_reverse(Queue *q) {
+void show_reverse(const Queue *q) {
     if (isEmpty(q)) {
         printf("Esta vacia\n");
         return;
@@ -70,16 +70,17 @@ void show_reverse(Queue *q) {
 
 }
 
-int get_size(Queue *q) {
-    return (q->rear - q->front + MAX_SIZE) % MAX_SIZE;
+int get_size(const Queue *q) {
+    if (isEmpty(q)) return 0;
+    return (q->rear - q->front + MAX_SIZE) % MAX_SIZE + 1;
 }
 
-point get_head(Queue *q) {
+point get_head(const Queue *q) {
     if (isEmpty(q)) return (point){-1, -1};
     return q->queue[q->front];
 }
 
-point get_tail(Queue *q) {
+point get_tail(const Queue *q) {
     if (isEmpty(q)) return (point){-1, -1};
     return q->queue[q->rear];
 }
